@@ -5,7 +5,7 @@
 #include "defs.h"
 #define MAX_SPINLOCK 1024
 #define AMOSWAP(lock, variable) \
-asm("amoswap.d %0,%1,%2":"=r"(variable),"=r"(lock):"r"(variable))
+asm volatile("amoswap.d.aqrl %0, %2, (%1)" : "=&r"(variable) : "r"(&(lock)), "r"(variable) : "memory")
  
 typedef uint32 spinlock_t;
 
