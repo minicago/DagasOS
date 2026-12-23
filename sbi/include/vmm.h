@@ -62,10 +62,10 @@ typedef pte_t* pagetable_t;
 extern pagetable_t kernel_pagetable;
 
 #define sfencevma(addr, asid) \
-    asm volatile("sfence.vma %0, %1"::"r"(addr),"r"((asid + 1)):"memory")
+    asm("sfence.vma %0, %1"::"r"(addr),"r"((asid + 1)):"memory")
 
 #define sfencevma_all(asid) \
-    asm volatile("sfence.vma x0, %0"::"r"((asid + 1)):"memory")
+    asm("sfence.vma x0, %0"::"r"((asid + 1)):"memory")
 
 pte_t* walk(pagetable_t pagetable, uint64 va, int alloc);
 
